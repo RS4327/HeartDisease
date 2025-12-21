@@ -1,0 +1,18 @@
+artifacts_root : artifacts
+
+# data_ingestion:
+#   root_dir: Artifacts/Data_Ingestion
+#   local_data_path: Artifacts/Data_Ingestion/data_ingestion.csv
+#   raw_data_path: "https://raw.githubusercontent.com/RS4327/RAWDATA/main/heart_disease_risk_dataset_earlymed.csv"
+  
+
+data_ingestion:
+  root_dir: artifacts/Data_Ingestion
+  local_data_path: artifacts/Data_Ingestion/data_ingestion.csv
+  raw_data_path: "https://raw.githubusercontent.com/RS4327/RAWDATA/main/heart_disease_risk_dataset_earlymed.csv"
+data_validation_preprocessing:
+  root_dir: artifacts/data_validation_preprocessing
+  validation_data_path: artifacts/Data_Ingestion/data_ingestion.csv
+  preprocessing_data_path: artifacts/data_validation_preprocessing/preprocessing/preprocessing.csv
+  status_data_path: artifacts/data_validation_preprocessing/status.txt
+  
