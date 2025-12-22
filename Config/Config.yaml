@@ -10,9 +10,21 @@ data_ingestion:
   root_dir: artifacts/Data_Ingestion
   local_data_path: artifacts/Data_Ingestion/data_ingestion.csv
   raw_data_path: "https://raw.githubusercontent.com/RS4327/RAWDATA/main/heart_disease_risk_dataset_earlymed.csv"
+
 data_validation_preprocessing:
   root_dir: artifacts/data_validation_preprocessing
   validation_data_path: artifacts/Data_Ingestion/data_ingestion.csv
   preprocessing_data_path: artifacts/data_validation_preprocessing/preprocessing/preprocessing.csv
   status_data_path: artifacts/data_validation_preprocessing/status.txt
-  
+  data_test_size : 0.2
+  data_random_state: 43
+
+data_model_training:
+  root_dir : artifacts/data_training_model
+  model_training_path: artifacts/data_validation_preprocessing/preprocessing/preprocessing.csv
+  model_saving_path: artifacts/data_training_model/model.csv
+  model_status_path: artifacts/data_training_model/stats.txt
+  C: [0.01, 0.1, 1, 10, 100]
+  solver: lbfgs
+  max_iter: 500
+

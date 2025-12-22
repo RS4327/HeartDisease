@@ -28,16 +28,31 @@ class ConfigurationManagerConfig:
             root_dir=config.root_dir,
             local_data_path=config.local_data_path,
             raw_data_path=config.raw_data_path
-
-
         )
         return data_ingestion_config
+    
     def get_data_validation_preprocessing_config(self)->DataValidationPreprocessingConfig:
         config=self.config.data_validation_preprocessing
+
         data_validation_preprocessing=DataValidationPreprocessingConfig(
             root_dir=config.root_dir,
             validation_data_path=config.validation_data_path,
             preprocessing_data_path=config.preprocessing_data_path,
-            status_data_path=config.status_data_path
+            status_data_path=config.status_data_path,
+            data_test_size=config.data_test_size,
+            data_random_state=config.data_random_state
         )
         return data_validation_preprocessing
+
+    def get_model_training_config(self)->DataModelTainingConfig:
+        config=self.config.data_model_training
+        data_training_model=DataModelTainingConfig(
+            root_dir=config.root_dir,
+            model_training_path=config.model_training_path,
+            model_saving_path=config.model_saving_path,
+            model_status_path=config.model_status_path,
+            C=config.C,
+            solver=config.solver,
+            max_iter=config.max_iter
+        ) 
+        return data_training_model

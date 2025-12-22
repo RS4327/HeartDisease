@@ -9,6 +9,9 @@ import numpy as np
 from sklearn.impute import SimpleImputer
 import seaborn  as sns
 import matplotlib.pyplot as plt
+import requests
+from sklearn.preprocessing import StandardScaler,LabelEncoder
+from sklearn.model_selection import train_test_split
 
 
 
@@ -100,12 +103,46 @@ class DataValidationPreProcessing:
         # plt.xticks(rotation=45)
         # plt.title("Outlier Distribution for Numeric Features")
         # plt.show()
-        for col in num_cols:
-            plt.figure(figsize=(6, 3))   # width, height in inches
-            sns.boxplot(x=df[col])
-            plt.title(col)
-            plt.show()
+        # for col in num_cols:
+        #     plt.figure(figsize=(6, 3))   # width, height in inches
+        #     sns.boxplot(x=df[col])
+        #     plt.title(col)
+        #     plt.show()
+        logger.info(f" Saving the preprocessing data frame")
+        saving_path=Path(self.config.preprocessing_data_path)
+        saving_dir=os.path.dirname(saving_path)
+        os.makedirs(saving_dir,exist_ok=True)
+       # ✅ Save as CSV (or use pickle/parquet if preferred)
+        df.to_csv(saving_path, index=False)
+        logger.info(f"*************** Encode Categorical Variables *************** ")
+        cat_features=df.select_dtypes(include=['object']).columns
+        le=LabelEncoder()
+        for features in cat_features:
+            df[features]=le.fit_transform[df[features]]
+        X=df.drop(columns=['Heart_Risk'])
+        y=df['Heart_Risk']
 
+        x_train,x_test,y_train,y_test=train_test_split(X,y,test_size=self.config.data_test_size,
+                                                       random_state=self.config.data_random_state,
+                                                       stratify=y
+                                                       )
+        
+        logger.info(f" Scaling the data set ")
+        scaler=StandardScaler()
+        x_train_scaled=scaler.fit_transform(x_train)
+        x_test_scaled=scaler.fit_transform(x_test)
+
+        # logger.info(f"x_train shape: {x_train.shape}")
+        # logger.info(f"x_test shape: {x_test.shape}")
+        # logger.info(f"y_train shape: {y_train.shape}")
+        # logger.info(f"y_test shape: {y_test.shape}")
+
+        return x_train_scaled, x_test_scaled, y_train, y_test
+        
+
+        
+        
+        
         
 
         
