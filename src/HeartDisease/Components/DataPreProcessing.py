@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 import requests
 from sklearn.preprocessing import StandardScaler,LabelEncoder
 from sklearn.model_selection import train_test_split
+import pickle
 
 
 
@@ -131,6 +132,9 @@ class DataValidationPreProcessing:
         scaler=StandardScaler()
         x_train_scaled=scaler.fit_transform(x_train)
         x_test_scaled=scaler.fit_transform(x_test)
+        # Save scaler
+        with open(self.config.preprocessing_data_path, 'wb') as f:
+            pickle.dump(scaler, f)
 
         # logger.info(f"x_train shape: {x_train.shape}")
         # logger.info(f"x_test shape: {x_test.shape}")

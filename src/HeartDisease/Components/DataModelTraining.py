@@ -7,8 +7,9 @@ from HeartDisease.Entity.Config_Entity import DataModelTainingConfig
 from HeartDisease.Utils.common import *
 from pathlib import Path
 import sys
+import pickle
 sys.stdout.reconfigure(encoding='utf-8')
-
+  
 
 
 class DataModelTrain:
@@ -57,5 +58,10 @@ class DataModelTrain:
         logger.info(f"✅ Test Accuracy: {test_score:.4f}")
 
         # ✅ Return both model and params
-        return best_model, best_params, best_score
+        with open(self.config.model_saving_path, 'wb') as f:
+            pickle.dump(grid.best_estimator_, f)
+
+        print("✅ Model Trained & Saved.")
+        return grid.best_estimator_ 
+        #return grid.best_estimator_
 

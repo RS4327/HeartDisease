@@ -20,7 +20,7 @@ class DataModelTrainingPipeline:
             best_model = model_trainer.ModelTraining(x_train, x_test, y_train, y_test)
 
             logger.info("Model training completed successfully.")
-            return best_model
+            return best_model 
 
         except Exception as e:
             logger.exception(e)

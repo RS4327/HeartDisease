@@ -56,3 +56,17 @@ class ConfigurationManagerConfig:
             max_iter=config.max_iter
         ) 
         return data_training_model
+    def get_model_evaluation_config(self)->DataModelEvaluationConfig:
+        config=self.config.data_model_Evaluation
+        data_model_evalution=DataModelEvaluationConfig(
+            model_save_path=config.model_save_path
+        )
+        return data_model_evalution
+    def get_model_predict_config(self)->ModelPredictConfig:
+        config=self.config.data_predict_pipeline
+        data_predict_pipeline=ModelPredictConfig(
+            model_load_path=config.model_load_path,
+            scaler_load_path=config.scaler_load_path,
+            metrics_load_path=config.metrics_load_path
+        )
+        return data_predict_pipeline

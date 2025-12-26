@@ -25,6 +25,13 @@ class DataModelTainingConfig:
     solver: str
     max_iter: int
 
-
+@dataclass
+class DataModelEvaluationConfig:
+    model_save_path: Path
+@dataclass 
+class ModelPredictConfig:
+    model_load_path: Path
+    scaler_load_path: Path
+    metrics_load_path: Path
 
     

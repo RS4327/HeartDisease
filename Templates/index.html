@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICON Clinical Research</title>
+
+<!-- Google Font + Font Awesome -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ===== Global Theme ===== */
+:root {
+  --primary: #b71c1c;  /* Heart red tone */
+  --secondary: #1d3557; /* Navy blue tone */
+  --light: #f5f6fa;
+  --text: #333;
+}
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  scroll-behavior: smooth; /* Smooth scrolling */
+}
+
+/* ===== Navbar ===== */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(29,53,87,0.9);
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 100;
+}
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: bold;
+}
+nav a:hover {
+  color: #f5f6fa;
+}
+
+/* ===== Hero Section ===== */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content:"";
+  position:absolute;
+  top:0; left:0; right:0; bottom:0;
+  background: url("a1a22ef2-5abc-4ee4-bd92-41cd91ebbc4f.png") center/cover no-repeat;;
+  z-index: -2;
+  animation: zoom 20s ease-in-out infinite alternate; /* Slow zoom animation */
+}
+.hero::after {
+  content:"";
+  position:absolute;
+  top:0; left:0; right:0; bottom:0;
+  background: rgba(0,0,0,0.45);
+  z-index: -1;
+}
+
+@keyframes zoom {
+  0% {transform: scale(1);}
+  100% {transform: scale(1.2);}
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin: 0;
+}
+.hero-content p {
+  font-size: 1.5rem;
+  margin-top: 15px;
+}
+.hero-content button {
+  margin-top: 25px;
+  background-color: var(--primary);
+  border: none;
+  padding: 12px 30px;
+  color: #fff;
+  font-size: 1rem;
+  border-radius: 25px;
+  cursor: pointer;
+  box-shadow: 0 0 15px var(--primary);
+  transition: 0.3s all;
+}
+.hero-content button:hover {
+  box-shadow: 0 0 25px #ff5252;
+  transform: scale(1.05);
+}
+
+/* ===== Section Styles ===== */
+section {
+  padding: 70px 20px;
+  text-align: center;
+}
+section h2 {
+  font-size: 2rem;
+  color: var(--secondary);
+  margin-bottom: 20px;
+}
+
+/* About */
+.about p {
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-size: 1.1rem;
+}
+
+/* Features / Research Areas */
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  background-color: #fff;
+}
+.feature-card {
+  background: var(--light);
+  border-radius: 12px;
+  padding: 30px;
+  width: 250px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+.feature-card:hover {
+  transform: translateY(-8px);
+}
+.feature-card i {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+.feature-card h3 {
+  margin-bottom: 10px;
+  color: var(--secondary);
+}
+
+/* Contact Section */
+.contact {
+  background-color: var(--secondary);
+  color: #fff;
+}
+.contact p {
+  font-size: 1.1rem;
+}
+.contact a {
+  color: #f8bbd0;
+  text-decoration: none;
+  font-weight: bold;
+}
+.contact a:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+footer {
+  background-color: var(--primary);
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div>ICON Clinical Research</div>
+  <div>
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>ICON Clinical Research</h1>
+    <p>Advancing Heart Health Through Innovation & Science</p>
+    <button>Learn More</button>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="about">
+  <h2>About Us</h2>
+  <p>
+    ICON Clinical Research is a leading organization in cardiovascular and
+    medical innovation. We improve global heart health through clinical excellence,
+    advanced analytics, and compassionate care.
+  </p>
+</section>
+
+<!-- Research Areas -->
+<section id="research" class="features">
+  <div class="feature-card">
+    <i class="fas fa-heartbeat"></i>
+    <h3>Cardiology Trials</h3>
+    <p>Conducting studies on coronary disease, hypertension, and heart failure.</p>
+  </div>
+  <div class="feature-card">
+    <i class="fas fa-flask"></i>
+    <h3>Clinical Research</h3>
+    <p>Innovative trial designs and modern data platforms for faster results.</p>
+  </div>
+  <div class="feature-card">
+    <i class="fas fa-user-md"></i>
+    <h3>Patient Care</h3>
+    <p>Ensuring safety, trust, and personalized support for participants.</p>
+  </div>
+  <div class="feature-card">
+    <i class="fas fa-chart-line"></i>
+    <h3>Data Science</h3>
+    <p>Applying AI and analytics to improve treatment precision and efficacy.</p>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact">
+  <h2>Contact Us</h2>
+  <p>Email: <a href="mailto:contact@iconclinicalresearch.com">contact@iconclinicalresearch.com</a></p>
+  <p>Website: <a href="#">www.iconclinicalresearch.com</a></p>
+</section>
+
+<!-- Footer -->
+<footer>
+  &copy; 2025 ICON Clinical Research. All rights reserved.
+</footer>
+
+</body>
+</html>

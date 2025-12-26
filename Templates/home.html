@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Heart Disease — Prediction Portal</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ffe6e6, #f9f9f9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .form-container {
+      background: #fff;
+      background: url("a1a22ef2-5abc-4ee4-bd92-41cd91ebbc4f.png") center/cover no-repeat;;
+      padding: 24px 28px;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+      width: 440px;
+      max-width: 96%;
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #b71c1c;
+      margin: 0 0 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #333;
+      font-size: 14px;
+    }
+
+    input[type="number"],
+    select {
+      padding: 10px;
+      border: 1px solid #e0bcbc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .help {
+      font-size: 12px;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 15px;
+      background-color: #b71c1c;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #8a1212;
+    }
+
+    .header-box {
+      background-color: #ffebee;
+      border: 1px solid #ffcdd2;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .header-box h2 {
+      color: #b71c1c;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: #555;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* Modal */
+    .overlay {
+      position: fixed;
+      top: 0; left: 0; right:0; bottom:0;
+      background-color: rgba(0,0,0,0.55);
+      z-index: 999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .custom-alert {
+      background-color: #fff;
+      color: #111;
+      padding: 22px 26px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      text-align: center;
+      font-size: 16px;
+      max-width: 520px;
+      width: calc(100% - 40px);
+    }
+    .custom-alert .ok-btn {
+      margin-top: 14px;
+      padding: 10px 18px;
+      background-color: #b71c1c;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .custom-alert pre {
+      text-align: left;
+      max-height: 300px;
+      overflow: auto;
+      background: #f7f7fb;
+      padding: 8px;
+      border-radius: 6px;
+      margin-top: 12px;
+    }
+
+    @media (max-width:480px) {
+      input[type="number"], select { font-size: 13px; }
+      .form-container { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <form action="{{ url_for('predict_datapoint') }}" method="post" id="predictForm">
+      <div class="header-box">
+        <h2>Heart Disease — Single Prediction</h2>
+        <div style="font-size:13px;color:#444;">Enter patient health parameters below:</div>
+      </div>
+
+      {% set fields = [
+        'Chest_Pain','Shortness_of_Breath','Fatigue','Palpitations','Dizziness',
+        'Swelling','Pain_Arms_Jaw_Back','Cold_Sweats_Nausea','High_BP','High_Cholesterol',
+        'Diabetes','Smoking','Obesity','Sedentary_Lifestyle','Family_History',
+        'Chronic_Stress','Gender','Age'
+      ] %}
+
+      {% for field in fields %}
+      <div class="form-group">
+        <label for="{{ field }}">{{ field.replace('_', ' ') }}</label>
+        <select id="{{ field }}" name="{{ field }}" required>
+          <option value="" disabled selected>Select (0 or 1)</option>
+          <option value="0">0 — No</option>
+          <option value="1">1 — Yes</option>
+        </select>
+      </div>
+      {% endfor %}
+
+      <!-- Age as numeric -->
+      <div class="form-group">
+        <label for="Age">Age (years)</label>
+        <input step="1" type="number" id="Age" name="Age" placeholder="e.g. 45" min="1" max="120" required />
+      </div>
+
+      <div style="text-align:center;">
+        <button type="submit">Predict Heart Risk</button>
+      </div>
+    </form>
+
+    {% if results is defined and results is not none %}
+    <div class="overlay" id="popupAlert">
+      <div class="custom-alert">
+        <div style="font-size:18px; font-weight:700; color:#b71c1c;">
+          Heart Disease Prediction Result
+        </div>
+
+        <div style="margin-top:10px; color:#111;">
+          {{ results.summary if results.summary is defined else '' }}
+        </div>
+
+        <pre>{{ results | tojson(indent=2) }}</pre>
+
+        <button class="ok-btn" onclick="closeAlert()">OK</button>
+      </div>
+    </div>
+
+    <script>
+      function closeAlert() {
+        var el = document.getElementById("popupAlert");
+        if (el) el.style.display = "none";
+      }
+    </script>
+    {% endif %}
+  </div>
+
+</body>
+</html>
